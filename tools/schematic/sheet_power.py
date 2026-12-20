@@ -17,7 +17,7 @@ def build(number=8, total=8):
     sh.power('GND', *P('J6', 'A', 1), 'R'); sh.power('GND', *P('J6', 'A', 3), 'R'); W(P('J6', 'A', 2), (43.18, 78.74)); sh.power('+5V', 43.18, 78.74, 'U')
     pl(CP0, 'C1', 'A', 66.04, 55.88, '470µ/10V', FP('C1'), refpos=(3.0, -0.4), valpos=(3.0, 1.6))
     sh.power('+5V', *P('C1', 'A', 1), 'U'); sh.power('GND', *P('C1', 'A', 2), 'D')
-    sh.text('5 V regulated supply: DC jack (centre +) or 3-pin header J6\n(GND / +5V / GND, polarity-safe if reversed). About 0.5 A.', 120, 55, 1.5)
+    sh.text('5 V regulated supply: DC jack (centre +) or 3-pin header J6\n(GND / +5V / GND, polarity-safe if reversed). Typ. 0.5 A, max. 0.8 A.', 120, 55, 1.5)
     pl(RV0, 'R54', 'A', 86.36, 55.88, '1k', FP('R54'), refpos=(2.0, -0.4), valpos=(2.0, 1.6))
     sh.power('+5V', *P('R54', 'A', 1), 'U')
     pl(LED270, 'D3', 'A', 86.36, 68.58, 'LED 5 mm red', FP('D3'), refpos=(3.0, -0.4), valpos=(3.0, 1.6))

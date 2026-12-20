@@ -70,7 +70,7 @@ def build(number=7, total=8):
     sh.label('AUDIO', 265.0, 114.3, 'R')
     T = lambda t, x, y: sh.text(t, x, y, 2.0, True, 'title')
     T('Video: resistor mix (as in Pong)', 40, 32); T('Sound: event flags and tone gates', 170, 32)
-    sh.text('All picture signals are active high and summed by 1k2 into VPIC (PL/PR come registered).\nJP6 on the Effects sheet joins VPIC to VMIX (normal) or makes a negative. C48 (470p) smooths\ndecoder spikes. SYNC_n pulls the mix down. Q1 is an emitter follower; R38 gives\nabout 75 ohm source impedance for the composite video input (BNC).', 40, 165, 1.5)
+    sh.text('All picture signals are active high and summed by 1k2 into VPIC (PL/PR come registered).\nJP5 on the Effects sheet joins VPIC to VMIX (normal) or makes a negative. C48 (470p) smooths\ndecoder spikes. SYNC_n pulls the mix down. Q1 is an emitter follower; R38 gives\nabout 75 ohm source impedance for the composite video input (BNC).', 40, 165, 1.5)
     sh.text('Each flag is set by its event and cleared at line 288 (nYV9).\nThe NAND gates key the flag with a line-counter bit:\nV3 = hit tone, V4 = wall tone, V2 = score tone.', 170, 140, 1.5)
     return sh
 

@@ -22,7 +22,7 @@ def build(number=9, total=9):
             if p.x < 0: W(pt, (pt[0] - 10.16, pt[1])); sh.glabel(net, pt[0] - 10.16, pt[1], 'L', 'input')
             else: W(pt, (pt[0] + 10.16, pt[1])); sh.glabel(net, pt[0] + 10.16, pt[1], 'R', 'output')
     regs('U38', S174, 101.6, 88.9, '74LS174')
-    sh.text('Why a register: the line/frame counters ripple (74LS393), so decoded signals show short\n'
+    sh.text('Register U38: the line/frame counters (74LS393) ripple, so decoded signals show short\n'
             'glitches of 10-50 ns at counter transitions. Signals that clock or set flip-flops are sampled\n'
             'at the rising OSC edge (the counters change on the falling edge and have settled by then):\n'
             'PL/PR (hit zone, direction J/K), HB (miss strobe), WT_n/WB_n (wall set/reset of DOWN) and\n'

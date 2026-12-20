@@ -89,14 +89,14 @@ pos = {'Clock & Timebase': (25, 40), 'Ball Position': (135, 40), 'Paddles & Spin
        'Video & Sound Output': (135, 184), 'Power': (25, 184), 'Registers': (335, 184), 'Effects': (335, 112)}
 DESC = {'Clock & Timebase': '2 MHz oscillator, line/frame counters\n2x 74LS138 and 74LS42 decoders\nblanking, sync, bars, centre line\nOut: H/V bus, decoder bus, HB, VB, M,\nSYNC_n, BART, BARB, NET',
         'Ball Position': 'Horizontal preset counter (2x 74LS161)\nvertical slip counter (2x 74LS161)\nspeed select 74LS157 (SW1), ball window\nOut: BALL, BH, BH_n, XM',
-        'Paddles & Spin': 'External paddle pots on 3-pin connectors\nramp comparators (LM393), paddle counters\nspin window comparators (LM339)\nOut: PL, PR, PL1/2, PR1/2, XQ',
+        'Paddles & Spin': 'External paddle pots via DIN-5 (J2, J3)\nramp comparators (LM393), paddle counters\nspin window comparators (LM339)\nOut: PL, PR, PL1/2, PR1/2, XQ',
         'Hit, Walls & Direction': 'Hit and wall detection, hit zone -> angle\nDOWN/STEEP flip-flops, RIGHT JK flip-flop\nOut: HIT_n, WT_n, WB_n, DOWN, STEEP,\nRIGHT (and inverted)',
         'Serve & Score Counters': '2x CD4026 counter/decoder, tens flip-flops\nserve and game-over logic, reset\nOut: PLAY, MISSR_n, segments La..Rg,\nTL_n, TR_n',
         'Score Digits': '2x 74HC4051 segment multiplexers\nbar window, tens column\nOut: DIGB, DIGV, TENVL, TENVR',
         'Video & Sound Output': 'Resistor video mix, emitter follower\nBNC video; sound flags (74LS279)\nand tone gates, 3.5 mm audio jack',
-        'Power': 'DC jack or 3-pin header, 5 V\nbulk capacitor, power units of the\nmulti-unit ICs, 39x 100n decoupling',
+        'Power': 'DC jack or 3-pin header, 5 V\nbulk capacitor, power units of the\nmulti-unit ICs, 42x 100n decoupling',
         'Registers': '74LS174 at the rising OSC edge\nglitch-free hit/wall/miss signals\nregistered line-312 reset\nOut: PLr, PRr, HBr, WT_n, WB_n, VRST',
-        'Effects': 'Jumper effects: checkerboard/stripes\n(74LS86), moire NE555, hit flicker,\nnegative (Q2), smear; RV2, RV3\nIn: H3-H6, V2-V5, HB, VB, FHIT, VPIC'}
+        'Effects': 'Jumper effects: checkerboard/stripes\n(74LS86), moire NE555, hit flicker,\nnegative (Q2), smear, tone sync glitch;\nRV2. In: H3-H6, V2-V5, HB, VB, FHIT,\nVPIC, T1_n-T3_n, SYNC_n'}
 sheet_uuids = {}
 for i, (name, fn, _) in enumerate(SHEETS):
     x, y = pos[name]; root.subsheets.append((name, fn, x, y, W_, H_, DESC[name], i + 2)); sheet_uuids[name] = U()
@@ -113,8 +113,8 @@ A.append(([(245, 205), (213, 205)], 'DIGB, DIGV,\nTENVx', 216, 199))
 A.append(([(374, 184), (374, 160), (213, 160), (213, 150)], 'PLr, PRr, HBr, WT_n, WB_n', 300, 158))
 A.append(([(64, 78), (64, 100), (110, 100), (110, 200), (135, 200)], 'BART, BARB, NET,\nSYNC_n, PL, PR', 112, 168))
 root.text('TTL Tennis — the AY-3-8500 "Tennis" game rebuilt from 74LS/4000 logic', 25, 255, 2.4, True, 'title')
-root.text('39 ICs, no diode logic, no programmable parts. The logic is simulated at gate level and with LS gate delays (typ/max/random corners).\n'
-          'Features: auto serve, reset, speed fast/slow, 2/4 angles, paddle size, spin, Pong-style score digits.\n'
+root.text('42 ICs (39 game, 3 effects), no programmable parts. Logic simulated at gate level with LS gate delays (typ/max/random corners).\n'
+          'Features: auto serve, reset, speed fast/slow, 2/4 angles, paddle size, spin, Pong-style score digits, jumper video effects.\n'
           'Signals between sheets use global labels; the timing and segment signals travel as global buses.\n'
           'Active-low signals end in _n; decoder outputs are nYH0..15 / nYV0..9. Check the 74LS260/74LS51 pinouts before layout.', 25, 262, 1.5)
 

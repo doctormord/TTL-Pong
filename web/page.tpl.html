@@ -42,7 +42,7 @@ select{font:15px "IBM Plex Sans",sans-serif;min-height:40px;border-radius:8px;pa
 .notes b{display:block;font-size:22px}
 </style>
 <main>
-<header><h1>TTL-Tennis, Takt für Takt</h1><p>Jedes Bild wird aus der Netzliste (v20: 39 Spiel-ICs + 3 für Effekte, Ton-Sync-Glitch) auf Gatterebene berechnet (2,0 MHz, 312 Zeilen).</p></header>
+<header><h1>TTL-Tennis – Simulation auf Gatterebene</h1><p>Jedes Bild wird aus der Netzliste (v20: 39 Spiel-ICs + 3 für Effekte, Ton-Sync-Glitch) auf Gatterebene berechnet (2,0 MHz, 312 Zeilen).</p></header>
 <div class="set">
  <div class="tv"><div class="scr"><canvas id="cv" width="112" height="252" aria-label="Bildschirm"></canvas></div>
   <div class="knobs"><span id="fps">startet …</span><span>links: W/S oder linke Hälfte ziehen · rechts: ↑/↓ oder rechte Hälfte</span></div></div>
@@ -62,9 +62,9 @@ select{font:15px "IBM Plex Sans",sans-serif;min-height:40px;border-radius:8px;pa
  </div>
 </div>
 <section class="notes">
- <div><b>39 ICs</b>74LS, zwei CD4026, zwei 74HC4051 als Segmentwähler, ein LM339, dazu 74LS86/74LS02/NE555 für die Jumper-Effekte.</div>
- <div><b>Pong-Kniffe</b>Ball senkrecht als Vorladezähler, Bild und Ton über Widerstände gemischt.</div>
- <div><b>Anschnibbeln</b>Bewegst du den Schläger beim Treffer, geht der Ball steil ab. Schwelle 0 schaltet es aus.</div>
+ <div><b>Bauteile</b>42 ICs: 39 für das Spiel (überwiegend 74LS, zwei CD4026, zwei 74HC4051 als Segmentwähler, LM339, LM393), 3 für die Jumper-Effekte (74LS86, 74LS02, NE555).</div>
+ <div><b>Schaltung</b>Ballposition senkrecht über einen Vorladezähler, Bild, Sync und Ton über Widerstände gemischt.</div>
+ <div><b>Anschnibbeln</b>Schläger beim Treffer bewegen: Der Ball geht steil ab. Schwelle 0 schaltet es aus.</div>
 </section>
 </main>
 <script>

@@ -28,7 +28,7 @@ Montage:
   4. Schieber- und Tastenkappen von oben durch die Blende aufstecken –
      sie halten die Blende zugleich gegen Herausrutschen nach vorne.
 
-Lüftung: keine. Bei ~3–4 W liegt die Innenluft geschlossen grob 7–8 K über Raumtemperatur
+Lüftung: keine. Bei ~2,5–4 W liegt die Innenluft geschlossen grob 7–8 K über Raumtemperatur
 (Überschlag, nicht gemessen) – für 74LS (bis 70 °C) und PETG/ASA unkritisch.
 Dach: 8 Zierstreifen als V-Rillen mit 45°-Flanken (kopfüber ohne Brücke).
 

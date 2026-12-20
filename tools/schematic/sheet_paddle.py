@@ -154,7 +154,7 @@ def build(number=3, total=8):
     T = lambda t, x, y: sh.text(t, x, y, 2.0, True, 'title')
     T('Paddle timers and paddle counters', 30, 26)
     T('Spin (moving paddle at the hit makes the ball steep)', 190, 22)
-    sh.text('External 10k pot on a 3-pin connector. R45-R47 map its 0-5 V wiper to 1.03-2.27 V.\nThe ramp C37 (330k/100n, reset by nYV9 at line 288) meets that level\nbetween line 70 and 263: OUT goes low and the paddle starts.\nThe 393 counts the paddle height (PCLK = V0 or V1); P3 ends it.', 30, 175, 1.5)
+    sh.text('External 10k pot via DIN-5 (J2/J3). R45-R47 map its 0-5 V wiper to 1.03-2.27 V.\nThe ramp C37 (330k/100n, reset by nYV9 at line 288) meets that level\nbetween line 70 and 263: OUT goes low and the paddle starts.\nThe 393 counts the paddle height (PCLK = V0 or V1); P3 ends it.', 30, 175, 1.5)
     sh.text('The same wiper (PAD_x) also feeds C38/C40: moving the paddle gives a pulse\nat HP_x. Window comparators: outside VLO..VHI pulls XQ low = steep.\nRD/RDN shift the windows so only the hitting side counts.', 190, 215, 1.5)
     return sh
 
