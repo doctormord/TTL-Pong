@@ -1,0 +1,43 @@
+TTL-Tennis – Gehäuse v6 (Konsole + Handregler) für Platine v19, 160 x 165 mm (druckbar, Kobra S1 / 250x250)
+
+Teile & Druckorientierung (STLs liegen bereits richtig herum):
+  tennis_deckel.stl          1x  kopfüber (Dach aufs Bett), keine Stützen nötig
+  tennis_unterteil.stl       1x  Boden aufs Bett
+  tennis_bedienblende.stl    1x  Sichtseite aufs Bett (Beschriftung vertieft), Alu-/Silber-PLA
+  tennis_schieberkappe_4x    4x  Griff aufs Bett
+  tennis_tastenkappe_2x      2x  Oberseite aufs Bett
+  tennis_paddle_schale_2x    2x  Handregler-Oberschale, kopfüber
+  tennis_paddle_boden_2x     2x  Boden flach
+  tennis_paddle_knopf_2x     2x  Drehknopf Ø42, Oberseite aufs Bett
+  Empfehlung: PETG oder ASA (innen bis ca. 40 °C), 0,2 mm, 4 Wände, 20 % Infill.
+
+Zukaufteile:
+  4x M3-Einschmelzmutter (Ø4,0 Bohrung, 6 mm lang) in die Deckeltürme
+  4x M3x12 Zylinderkopf (von unten durch Unterteil + Platine in den Deckel)
+  4x Gummifuß Ø12,7 (z. B. 3M Bumpon SJ5076) in die Bodenmulden
+
+Handregler (je Stück): Poti 10k linear, 16 mm (z. B. Alpha), Gewinde M7, Achse 6 mm D-Fläche,
+  Verdrehsicherungs-Nase 7,8 mm neben der Achse (bei anderem Poti abbrechen); Taster Ø12 mm Einbau;
+  4x M3-Einschmelzmutter + 4x M3x8; 5-adriges Kabel + DIN-Stecker 5-pol. 180°; 1 Kabelbinder.
+  Belegung DIN: 1 = +5 V (Poti-Ende), 2/6 = GND (Poti-Ende, Taster), 3 = Schleifer, 4 = Taster.
+
+Montage:
+  1. Platine auf die Bolzen im Unterteil legen.
+  2. Bedienblende von vorne in die Nut des Deckels schieben.
+  3. Deckel aufsetzen, 4 Schrauben von unten anziehen (klemmt die Platine).
+  4. Schieber- und Tastenkappen von oben durch die Blende aufstecken –
+     sie halten die Blende zugleich gegen Herausrutschen nach vorne.
+
+Lüftung: keine. Bei ~3–4 W liegt die Innenluft geschlossen grob 7–8 K über Raumtemperatur
+(Überschlag, nicht gemessen) – für 74LS (bis 70 °C) und PETG/ASA unkritisch.
+Dach: 8 Zierstreifen als V-Rillen mit 45°-Flanken (kopfüber ohne Brücke).
+
+Druckbarkeit geprüft (Flächen steiler als 45° über dem Bett):
+  Deckel kopfüber: nur Gravur-Böden des Logos, 6-mm-Brücke über den DIN-Löchern,
+  Eckfacetten der Fasen in den ersten 2 mm. Nut der Blende und Zierrillen mit 45°.
+  Unterteil: nur Brücken über Fußmulden (Ø13,6) und Schraubsenkungen (Ø6,2).
+
+Vor dem Druck prüfen (Datenblattwerte, nicht nachgemessen):
+  Hebel OS102011 ca. 2,0 x 1,0 mm, Oberkante 5,6 mm über Platine
+  Taster-Stößel Ø3,5 mm, Oberkante 5,2 mm über Platine
+  -> ggf. sock/stem in case.py anpassen und nur die Kappen neu drucken.

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Tennis")(type "KiCad")(uri "${KIPRJMOD}/Tennis.pretty")(options "")(descr "Projekt-Footprints: DIN-5 SDS-50J, Klinke mit Pinnummern"))
+)

@@ -1,0 +1,82 @@
+Qty,References,Value,Footprint
+1,C1,470µ/10V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm
+44,C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C41 C42 C45 C46 C47 C49 C50 C51 C52,100n,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
+2,C37 C39,100n MKT 5%,Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+2,C38 C40,1µ,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+2,C43 C44,10µ,Capacitor_THT:CP_Radial_D5.0mm_P2.50mm
+1,C48,470p,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
+1,C53,3n3,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
+1,C54,10n,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
+1,C55,4n7,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
+1,C56,15n,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
+2,D1 D2,BAT85,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+1,D3,LED 5 mm rot,LED_THT:LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm
+1,J1,"DC 5.5/2.1 mm, 5 V",Connector_BarrelJack:BarrelJack_Horizontal
+1,J2,Paddle L DIN-5 (SDS-50J),Tennis:DIN_CUI_SDS-50J
+1,J3,Paddle R DIN-5 (SDS-50J),Tennis:DIN_CUI_SDS-50J
+1,J4,BNC video,Connector_Coaxial:BNC_Amphenol_B6252HB-NPP3G-50_Horizontal
+1,J5,audio 3.5 mm jack,Tennis:Jack_3.5mm_CUI_SJ1-3533NG_Horizontal
+1,J6,power 3-pin (GND/+5V/GND),Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical
+1,JP1,Raster H,Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical
+1,JP2,Raster V,Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical
+1,JP3,Moiré aus/555/Treffer,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical
+1,JP4,Schlieren leicht/stark,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+1,JP5,Normal/Negativ,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical
+2,Q1 Q2,BC547,Package_TO_SOT_THT:TO-92_Inline
+2,R1 R4,330k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+4,R2 R3 R5 R6,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R7 R8,22k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+13,R9 R10 R11 R13 R15 R17 R23 R24 R39 R40 R41 R42 R44,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+4,R12 R14 R16 R18,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+4,R19 R20 R21 R22,2k2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+10,R25 R26 R27 R28 R29 R30 R31 R32 R33 R34,1k2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R35 R54,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,R36,470,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,R37,150,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,R38,75,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+3,R43 R48 R52,4k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R45 R49,150k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R46 R50,180k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R47 R51,68k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+1,R53,33,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+2,R55 R56,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+3,R57 R58 R61,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+1,R59,3k3,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+1,R60,4k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+1,R62,2k2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+1,R63,1k2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+1,RV1,10k lin,Potentiometer_THT:Potentiometer_Bourns_3386P_Vertical
+1,RV2,10k Moiré-Frequenz,Potentiometer_THT:Potentiometer_Piher_PT-6-V_Vertical
+1,S1,SERVE,Button_Switch_THT:SW_PUSH_6mm
+1,S2,RESET,Button_Switch_THT:SW_PUSH_6mm
+1,SW1,fast/slow,Button_Switch_THT:SW_Slide_1P2T_CK_OS102011MS2Q
+1,SW2,2/4 angles,Button_Switch_THT:SW_Slide_1P2T_CK_OS102011MS2Q
+1,SW3,auto/manual serve,Button_Switch_THT:SW_Slide_1P2T_CK_OS102011MS2Q
+1,SW4,paddle size,Button_Switch_THT:SW_Slide_1P2T_CK_OS102011MS2Q
+3,U1 U2 U5,74LS393,Package_DIP:DIP-14_W7.62mm_Socket
+2,U3 U39,74LS138,Package_DIP:DIP-16_W7.62mm_Socket
+1,U4,74LS42,Package_DIP:DIP-16_W7.62mm_Socket
+4,U6 U7 U8 U9,74LS161,Package_DIP:DIP-16_W7.62mm_Socket
+2,U10 U15,74LS74,Package_DIP:DIP-14_W7.62mm_Socket
+1,U11,74LS107,Package_DIP:DIP-14_W7.62mm_Socket
+1,U12,74LS279,Package_DIP:DIP-16_W7.62mm_Socket
+2,U13 U14,CD4026,Package_DIP:DIP-16_W7.62mm_Socket
+2,U16 U17,74HC4051,Package_DIP:DIP-16_W7.62mm_Socket
+1,U18,74LS30,Package_DIP:DIP-14_W7.62mm_Socket
+4,U19 U20 U21 U22,74LS260,Package_DIP:DIP-14_W7.62mm_Socket
+2,U23 U24,74LS51,Package_DIP:DIP-14_W7.62mm_Socket
+2,U25 U26,74LS20,Package_DIP:DIP-14_W7.62mm_Socket
+1,U27,74LS10,Package_DIP:DIP-14_W7.62mm_Socket
+2,U28 U29,74LS00,Package_DIP:DIP-14_W7.62mm_Socket
+2,U30 U41,74LS02,Package_DIP:DIP-14_W7.62mm_Socket
+1,U31,74HCT32,Package_DIP:DIP-14_W7.62mm_Socket
+1,U32,74LS136,Package_DIP:DIP-14_W7.62mm_Socket
+1,U33,74HCT14,Package_DIP:DIP-14_W7.62mm_Socket
+1,U34,74LS04,Package_DIP:DIP-14_W7.62mm_Socket
+1,U35,LM339,Package_DIP:DIP-14_W7.62mm_Socket
+1,U36,74LS157,Package_DIP:DIP-16_W7.62mm_Socket
+1,U37,LM393,Package_DIP:DIP-8_W7.62mm_Socket
+1,U38,74LS174,Package_DIP:DIP-16_W7.62mm_Socket
+1,U40,74LS86,Package_DIP:DIP-14_W7.62mm_Socket
+1,U42,NE555,Package_DIP:DIP-8_W7.62mm_Socket
+1,X1,2.000 MHz,Oscillator:Oscillator_DIP-14
