@@ -170,12 +170,13 @@ int main(int argc, char **argv) {
     }
     /* Reparatur 2: um einen Konfliktknoten alle Netze im Fenster herausreißen, in zufälliger Reihenfolge hart neu legen */
     srand(12345);
-    for (int att = 0; att < 600; att++) {
-        int cn = -1; for (int n = 0; n < NN; n++) if (occ[n] > 1) { cn = n; break; }
-        if (cn < 0) break;
-        int rad = 3 + (att % 6) * 3, cx = CELL(cn) % NX, cy = CELL(cn) / NX;
-        int ids[96], ni = 0;
-        for (int k = 0; k < NNET && ni < 96; k++) {
+    for (int att = 0; att < 2400; att++) {   /* v20: reihum über alle Konfliktknoten, größere Fenster */
+        int cl[4096], nc = 0; for (int n = 0; n < NN && nc < 4096; n++) if (occ[n] > 1) cl[nc++] = n;
+        if (!nc) break;
+        int cn = cl[(att / 10) % nc];
+        int rad = 3 + (att % 10) * 3, cx = CELL(cn) % NX, cy = CELL(cn) / NX;
+        int ids[256], ni = 0;
+        for (int k = 0; k < NNET && ni < 256; k++) {
             if (ispwr[k]) continue; int hit = 0;
             for (int i = 0; i < plen[k] && !hit; i++) { int n = pathbuf[k][i]; if (n < 0) continue;
                 int x = CELL(n) % NX, y = CELL(n) / NX; if (abs(x - cx) <= rad && abs(y - cy) <= rad) hit = 1; }

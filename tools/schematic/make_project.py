@@ -145,7 +145,7 @@ for t, x, y, size, bold, colr in root.texts:
     t2 = t.replace('"', "'").replace('\n', '\\n')
     items.append(f'(text "{t2}" (exclude_from_sim no) (at {f(x)} {f(y)} 0) (effects (font (size {size} {size}){" (bold yes)" if bold else ""}) (justify left bottom)) (uuid "{U()}"))')
 rootsch = ('(kicad_sch (version 20231120) (generator "eeschema") (generator_version "8.0") (uuid "' + ROOT + '") (paper "A3")\n'
-           '(title_block (title "TTL Tennis (discrete AY-3-8500) v19") (date "2026-12-16") (rev "v19") (company "Overview"))\n'
+           '(title_block (title "TTL Tennis (discrete AY-3-8500) v20") (date "2026-12-20") (rev "v20") (company "Overview"))\n'
            '(lib_symbols)\n' + '\n'.join(items) + '\n(sheet_instances (path "/" (page "1")))\n)\n')
 open(OUT + 'tennis.kicad_sch', 'w').write(rootsch)
 json.dump({"meta": {"filename": "tennis.kicad_pro", "version": 1}, "schematic": {"drawing": {"default_line_thickness": 6.0}},

@@ -1,4 +1,4 @@
-TTL-Tennis – Gehäuse v6 (Konsole + Handregler) für Platine v19, 160 x 165 mm (druckbar, Kobra S1 / 250x250)
+TTL-Tennis – Gehäuse v7 (Konsole + Handregler) für Platine v20, 160 x 175 mm; Konsole 168 x 187 x 48 mm (druckbar, Kobra S1 / 250x250)
 
 Teile & Druckorientierung (STLs liegen bereits richtig herum):
   tennis_deckel.stl          1x  kopfüber (Dach aufs Bett), keine Stützen nötig

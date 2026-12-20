@@ -26,8 +26,9 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
   | JP3 | Moiré mit NE555 (RV2, 34–145 kHz) oder Grau-Blitz bei jedem Treffer |
   | JP4 | Schlieren (RC an der Videosumme, leicht/stark) |
   | JP5 | Negativ (weißes Feld, schwarze Elemente) |
+  | JP6 | Ton-Sync-Glitch: bei jedem Ton ziehen drei BAT85-Dioden den Sync mit herunter, das Bild springt/verzerrt im Takt der Töne |
 
-- **Platine** 160 × 165 mm, 2 Lagen, alle ICs in Fassungen, liegende Widerstände, Keramik-Cs im 5-mm-Raster.
+- **Platine** 160 × 175 mm, 2 Lagen, alle ICs in Fassungen, liegende Widerstände, Keramik-Cs im 5-mm-Raster.
 - **Gehäuse** zum Drucken im klobigen 70er-Look (Konsole + zwei Handregler), stützfrei druckbar.
 
 ## Bilder
@@ -50,7 +51,7 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
 |---|---|
 | `hardware/kicad/` | KiCad-8-Projekt: hierarchischer Schaltplan (11 Blätter), Platine, Footprint-Bibliothek `Tennis.pretty`, Schaltplan als PDF, Stückliste, Netzliste, Lagenbilder |
 | `hardware/case/` | Gehäuse als STL (Konsole, Bedienblende, Kappen, Handregler), `case.py` (manifold3d), Druck- und Montagehinweise in `LIESMICH.txt` |
-| `sim/` | Netzliste als Python (`design_v19.py` aktuell), Gatter-Simulator mit Laufzeiten (`tsim.py`, `tsim_core.c`), WebAssembly-Kern (`wasm_drv.c`, `build_wasm.py`) |
+| `sim/` | Netzliste als Python (`design_v19.py` aktuell, Stand Platine v20), Gatter-Simulator mit Laufzeiten (`tsim.py`, `tsim_core.c`), WebAssembly-Kern (`wasm_drv.c`, `build_wasm.py`) |
 | `web/` | Simulator im Browser: `index.html` öffnen und spielen – jeder Takt wird aus der Netzliste berechnet |
 | `scene/` | Interaktives 70er-Wohnzimmer (three.js): Fernseher mit laufendem Spiel, aufklappbare Konsole, Handregler, Effekt-Jumper |
 | `viewer/` | 3D-Ansicht der Platine mit Gehäuse |
@@ -78,7 +79,8 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
 
 - Schaltung in der Gatter-Simulation mit Toleranz-Ecken (typ/max/zufällig) geprüft; Platine DRC-sauber nach den
   eigenen Prüfungen (Abstände ≥ 0,3 mm, Netze vollständig). **Noch nicht real aufgebaut.**
-- Geplant: Ton als Auslöser für einen Sync-Glitch (Dioden an SYNC_n) – dafür wird die Platine noch einmal tiefer.
+- v20: Platine 10 mm tiefer (160 × 175 mm), Ton-Sync-Glitch (D4–D6, JP6) bestückt, komplett neu geroutet
+  (681 Vias, 0 offene Netze, 0 Abstandsverletzungen < 0,3 mm), Gehäuse auf 168 × 187 × 48 mm nachgezogen.
 
 ## Werkzeuge
 

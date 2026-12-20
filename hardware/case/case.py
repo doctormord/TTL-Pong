@@ -6,7 +6,7 @@ from matplotlib.textpath import TextPath
 from matplotlib.font_manager import FontProperties
 import trimesh
 
-W, D = 160.0, 165.0                          # v18: Platine 10 mm tiefer (Jumperleiste hinten)
+W, D = 160.0, 175.0                          # v20: Platine 20 mm tiefer als v17 (Effekte + Ton-Glitch hinten)
 DY = D - 155.0                               # Frontteile wandern mit der Vorderkante
 WALL, FLOOR, ROOF = 3.0, 2.4, 3.0
 GAP = 1.0                                   # Luft Platine-Wand

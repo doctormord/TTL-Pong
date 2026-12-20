@@ -73,6 +73,7 @@ NR = math.ceil(units / NC)
 avail = BH - top_res - bot_res - 2.54
 fixed_h = NR * 12.7
 C = 2.54 * math.floor((avail - fixed_h) / max(NR - 1, 1) / 2.54)
+C = float(__import__('os').environ.get('CHAN', C))   # v20: Kanalbreite festhalten
 print(f'Spalten {NC} Reihen {NR} Kanal {C:.2f} mm (top {top_res:.1f}, bottom {bot_res:.1f})')
 if C < 5.08: print('passt nicht'); sys.exit(1)
 EXTRA = float(__import__('os').environ.get('EXTRA', '0'))   # v18: zusätzlicher Streifen hinten (Jumperleiste)
@@ -110,7 +111,9 @@ def place_slot(s):
 for s in slots: place_slot(s)
 if PREV:
     for r_, v_ in pv['pos'].items():
-        if r_ in byref and r_ not in pos: pos[r_] = (v_[0], v_[1] + float(os.environ.get('PSHIFT', EXTRA)), v_[2])
+        if r_ in byref and r_ not in pos:
+            _sp = float(os.environ.get('PSPLIT', '-1e9'))   # v20: Teile vor dieser y-Linie (hinterer Streifen) bleiben stehen
+            pos[r_] = (v_[0], v_[1] + (0.0 if v_[1] < _sp else float(os.environ.get('PSHIFT', EXTRA))), v_[2])
 mov = [p for p in parts if p['ref'] not in pos and p['ref'] not in FIXED]
 NEWREFS = {p['ref'] for p in mov}
 print('ICs', len(ics), 'frei zu platzieren', len(mov))
@@ -151,6 +154,7 @@ def legal(ref, x, y, a):
             j0, j1 = int((py_ - r_ - BY0) / 0.254), int((py_ + r_ - BY0) / 0.254) + 1
             reg = CUM[max(j0, 0):j1, max(i0, 0):i1]; own_ = NID.get(byref[ref]['pins'].get(int(pn_), ''), -9) if pn_.isdigit() else -9
             if ((reg != -1) & (reg != own_)).any(): return False
+    if ref in NEWREFS and ref.startswith(os.environ.get('NEWYPFX', '')) and y1 > float(__import__('os').environ.get('NEWYMAX', '1e9')): return False   # v20: neue Teile in den hinteren Streifen
     if ref.startswith('JP') and y1 > BY0 + 112 + EXTRA: return False      # Jumper nicht unter dem Bedienfeld (Höhe ~9 mm)
     if x0 < BX0 + EDGE or y0 < BY0 + EDGE or x1 > BX0 + BW - EDGE or y1 > BY0 + BH - EDGE: return False
     a_, b_, c_, d_ = cells((x0, y0, x1, y1))
