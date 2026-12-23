@@ -70,3 +70,5 @@ Nur anhängen: neue Einträge unten ergänzen, bestehende nicht ändern.
   LS-Pegeln unsymmetrisch (+0,1 V / −0,7 V statt ±0,5 V bei Mittelstellung RV1). Nur Stückliste, Layout unverändert.
 - Verriegelungstest: alle Speicherzustände zufällig gesetzt, je 40 Läufe beim Einschalten und im Spiel. Nach RESET läuft das
   Spiel immer; ohne RESET bleibt nur das reguläre Spielende (15 Punkte) stehen.
+- v22: ESD-Schutz für die Kabel der Handregler. Taster: R65 (1k) in Reihe vor U11, D7/D8 (BAT85) nach +5 V und GND.
+  Potis: C57/C58 (1µ Folie) nach GND. Platine neu geroutet (196 Bauteile, 730 Vias), Umriss und Gehäuse unverändert.

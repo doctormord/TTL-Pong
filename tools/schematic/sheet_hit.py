@@ -1,9 +1,10 @@
 """Sheet 4: Hit, walls & direction (hand placed)."""
 from sheetlib import Sheet
-from symbols import gate_sym, c74, c107, sw_spdt, ren
+from symbols import gate_sym, c74, c107, sw_spdt, res, diode, rot_sym, ren
 from sheet_takt import BP, FP
 G = {v: gate_sym(v) for v in ('74HCT32', '74LS10', '74LS04', '74LS00', '74LS51', '74LS136', '74HCT14')}
 S74, S107, SW1 = c74(), c107(), sw_spdt()
+R90, D90 = rot_sym(res(), 90), rot_sym(diode(), 90)
 
 def build(number=4, total=8):
     sh = Sheet('Hit, Walls & Direction', number=number, total=total)
@@ -67,7 +68,15 @@ def build(number=4, total=8):
     for pn, nm in ((5, 'RIGHT'), (6, 'RIGHT_n')):
         pt = P('U11', 'B', pn); W(pt, (pt[0] + 7.62, pt[1])); sh.glabel(nm, pt[0] + 7.62, pt[1], 'R', 'output')
     sh.gin(P('U11', 'A', 1), 'PLAY'); sh.gin(P('U11', 'A', 12), 'PLr'); sh.power('GND', *P('U11', 'A', 4), 'L')
-    pc = P('U11', 'A', 13); W(pc, (pc[0], pc[1] + 5.08), (pc[0] + 5.08, pc[1] + 5.08)); sh.glabel('NBTN', pc[0] + 5.08, pc[1] + 5.08, 'R', 'input')
+    pc = P('U11', 'A', 13); yb = pc[1] + 15.24
+    # v22: ESD-Schutz: 1k in Reihe, BAT85 nach +5V und GND
+    pl(R90, 'R65', 'A', 215.9, yb, '1k', FP('R65'), refpos=(0, -2.0), valpos=(0, 3.4))
+    pl(D90, 'D7', 'A', 203.2, yb - 6.35, 'BAT85', FP('D7'), refpos=(5.4, -0.4), valpos=(5.4, 1.6))
+    pl(D90, 'D8', 'A', 203.2, yb + 6.35, 'BAT85', FP('D8'), refpos=(5.4, -0.4), valpos=(5.4, 1.6))
+    xs = sorted((P('R65', 'A', 1), P('R65', 'A', 2)))
+    W(pc, (pc[0], yb), (203.2, yb)); W((203.2, yb), xs[0]); W(P('D7', 'A', 2), (203.2, yb)); W((203.2, yb), P('D8', 'A', 1)); sh.label('NBTN_P', 191.5, yb, 'R')
+    sh.power('+5V', *P('D7', 'A', 1), 'U'); sh.power('GND', *P('D8', 'A', 2), 'D')
+    W(xs[1], (228.6, yb)); sh.glabel('NBTN', 228.6, yb, 'R', 'input')
     sh.gout(P('U11', 'A', 3), 'SREQ_n'); sh.nc(*P('U11', 'A', 2))
     pl(G['74LS04'], 'U34', 'F', 140.0, 246.38, '74LS04', FP('U34'))
     pf = P('U34', 'F', 13); W(pf, (pf[0] - 7.62, pf[1])); sh.glabel('OSC', pf[0] - 7.62, pf[1], 'L', 'input')
@@ -80,7 +89,7 @@ def build(number=4, total=8):
     T('Hit detection', 40, 30); T('Wall bounce', 40, 70); T('Hit zone → angle', 40, 122); T('Direction and angle flip-flops', 160, 30)
     sh.text('HIT_n only in the OSC-high half of the clock:\nthe ripple counter has settled by then.', 40, 200, 1.5)
     sh.text('Q3M_n/Q2M_n = paddle segment that was hit.\nXQ (open collector, pull-up R19 on sheet 3) = steep;\nthe LM339 spin comparators also pull XQ low.', 40, 215, 1.5)
-    sh.text('U11A = serve request: the SERVE button (NBTN low) clears it\nasynchronously, the next PLr edge with PLAY sets it back.\nA short tap is enough; the ball comes at the next centre pass.', 214, 252, 1.5)
+    sh.text('U11A = serve request: the SERVE button (NBTN low) clears it\nasynchronously, the next PLr edge with PLAY sets it back.\nA short tap is enough; the ball comes at the next centre pass.\nR65, D7, D8: ESD protection for the hand controller cable.', 240, 246, 1.5)
     return sh
 
 if __name__ == '__main__':

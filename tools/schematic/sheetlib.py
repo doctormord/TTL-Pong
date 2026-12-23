@@ -172,7 +172,7 @@ class Sheet:
         return J
 
 # ======================= PDF =======================
-def render_pdf(sheets, fn, project='TTL Tennis (discrete AY-3-8500) v21'):
+def render_pdf(sheets, fn, project='TTL Tennis (discrete AY-3-8500) v22'):
     from reportlab.lib.units import mm
     from reportlab.pdfgen import canvas
     from reportlab.pdfbase import pdfmetrics
@@ -215,7 +215,7 @@ def render_pdf(sheets, fn, project='TTL Tennis (discrete AY-3-8500) v21'):
         pl([(bx, by + 9), (bx + 110, by + 9)]); pl([(bx, by + 19), (bx + 110, by + 19)])
         col(BLK); tx(bx + 2, by + 6.5, sh.title, 2.6, 'l', True)
         tx(bx + 2, by + 15, project, 1.8, 'l', True)
-        tx(bx + 2, by + 25.5, f'Sheet {sh.number}/{sh.total} · {sh.page} · Rev v21 · 2026-12-23', 1.3)
+        tx(bx + 2, by + 25.5, f'Sheet {sh.number}/{sh.total} · {sh.page} · Rev v22 · 2026-12-23', 1.3)
         # Symbole
         for it in sh.inst:
             prims, pins = it['sym'].units[it['unit']]; X0, Y0 = it['x'], it['y']
@@ -403,7 +403,7 @@ def kicad_sheet(sh, root_uuid, sheet_uuid, path, pwr_counter, project='tennis'):
         body.append(f'(text "{t2}" (exclude_from_sim no) (at {f(x)} {f(y)} 0) (effects (font (size {size} {size}){" (bold yes)" if bold else ""}) (justify left bottom)) (uuid "{U()}"))')
     libs = [lib_symbol(s) for s in syms.values()] + POWER_LIB
     return ('(kicad_sch (version 20231120) (generator "eeschema") (generator_version "8.0") (uuid "' + sheet_uuid + f'") (paper "{sh.page}")\n'
-            f'(title_block (title "{sh.title}") (date "2026-12-23") (rev "v21") (company "TTL-Tennis (AY-3-8500-Nachbau)"))\n'
+            f'(title_block (title "{sh.title}") (date "2026-12-23") (rev "v22") (company "TTL-Tennis (AY-3-8500-Nachbau)"))\n'
             '(lib_symbols\n' + '\n'.join(libs) + '\n)\n' + '\n'.join(body) + '\n)\n')
 
 def verify_sheet(sh, board_parts, ren=lambda n: n):

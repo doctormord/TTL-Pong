@@ -1,4 +1,4 @@
-# IC-Bestückung (Platine v21)
+# IC-Bestückung (Platine v22)
 
 42 ICs, sortiert nach Beschaffbarkeit (schwer zuerst). Stand der Beschaffung: 2026-12-23.
 

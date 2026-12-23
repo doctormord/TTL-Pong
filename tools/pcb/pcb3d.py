@@ -54,7 +54,7 @@ def tex(side):
                     tp = rot(g.position.X, g.position.Y, a)
                     c.save(); c.set_font_size(1.1); e = c.text_extents(p['ref'])
                     c.move_to(x0 + tp[0] - e[2] / 2, y0 + tp[1] + 0.4); c.show_text(p['ref']); c.restore()
-        c.set_font_size(2.2); c.move_to(BX0 + 60, BY0 + BH - 1.5); c.show_text('TTL-Tennis v21  ·  2 Lagen  ·  160 x 175 mm')
+        c.set_font_size(2.2); c.move_to(BX0 + 60, BY0 + BH - 1.5); c.show_text('TTL-Tennis v22  ·  2 Lagen  ·  160 x 175 mm')
     buf = io.BytesIO(); sf.write_to_png(buf)
     im = Image.open(io.BytesIO(buf.getvalue())).convert('RGB')
     if side == 'bottom': im = im.transpose(Image.FLIP_TOP_BOTTOM)      # BoxGeometry-Unterseite: v läuft gegenläufig zu z

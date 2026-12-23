@@ -2,14 +2,14 @@ Qty,References,Value,Footprint
 1,C1,470µ/10V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm
 44,C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C41 C42 C45 C46 C47 C49 C50 C51 C52,100n,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
 2,C37 C39,100n MKT 5%,Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
-2,C38 C40,1µ,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+4,C38 C40 C57 C58,1µ,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
 2,C43 C44,10µ,Capacitor_THT:CP_Radial_D5.0mm_P2.50mm
 1,C48,470p,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
 1,C53,3n3,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
 1,C54,10n,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
 1,C55,4n7,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
 1,C56,15n,Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm
-5,D1 D2 D4 D5 D6,BAT85,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+7,D1 D2 D4 D5 D6 D7 D8,BAT85,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
 1,D3,LED 5 mm rot,LED_THT:LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm
 1,J1,"DC 5.5/2.1 mm, 5 V",Connector_BarrelJack:BarrelJack_Horizontal
 1,J2,Paddle L DIN-5 (SDS-50J),Tennis:DIN_CUI_SDS-50J
@@ -31,7 +31,7 @@ Qty,References,Value,Footprint
 4,R12 R14 R16 R18,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 4,R19 R20 R21 R22,2k2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 10,R25 R26 R27 R28 R29 R30 R31 R32 R33 R34,1k2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
-2,R35 R54,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+3,R35 R54 R65,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 1,R36,470,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 1,R37,150,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 1,R38,75,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal

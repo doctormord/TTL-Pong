@@ -27,7 +27,10 @@ def paddle(sh, y0, side):
     sh.nc(*P(j, 'A', 5))
     W(P(j, 'A', 6), (40.64, yp + 10.16)); sh.power('GND', 40.64, yp + 10.16, 'R')
     sh.place(R270, ra, 'A', 50.8, yp, '150k', FP(ra), refpos=(0, -2.0), valpos=(0, 3.4))
-    W(P(j, 'A', 3), P(ra, 'A', 1)); sh.label(f'PAD_{s}', 39.0, yp, 'R')
+    W(P(j, 'A', 3), P(ra, 'A', 1)); sh.label(f'PAD_{s}', 36.0, yp, 'R')
+    ce = 'C57' if s == 'L' else 'C58'                        # v22: ESD-Ladung am Schleifer auffangen
+    sh.place(C0, ce, 'A', 50.8, yp - 11.43, '1µ', FP(ce), refpos=(4.4, -1.4), valpos=(4.4, 0.8))
+    W((44.45, yp), (44.45, P(ce, 'A', 1)[1] - 2.54), (50.8, P(ce, 'A', 1)[1] - 2.54), P(ce, 'A', 1)); sh.power('GND', *P(ce, 'A', 2), 'D')
     sh.place(R0, rb_, 'A', 58.42, yp - 7.62, '180k', FP(rb_), refpos=(2.0, -0.4), valpos=(2.0, 1.6))
     sh.place(R0, rc_, 'A', 58.42, yp + 7.62, '68k', FP(rc_), refpos=(2.0, -0.4), valpos=(2.0, 1.6))
     sh.power('+5V', *P(rb_, 'A', 1), 'U'); sh.power('GND', *P(rc_, 'A', 2), 'D')

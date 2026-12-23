@@ -150,6 +150,12 @@ def board(mod='design_v19'):
      P('JP', 'Sync-Glitch', ['SYNC_n', 'TONE_n'], hdr + '1x02_P2.54mm_Vertical', 'Effekte')   # JP6
     # v21: CMOS-Eingänge an LS-Ausgängen sauber auf High-Pegel bringen
     R('4k7', '+5V', 'PLAY', 'Punkte')                        # Pull-up PLAY (74LS279 -> CI der CD4026)
+    # v22: ESD-Schutz der Handregler-Leitungen
+    R('1k', 'NBTN', 'NBTN_P', 'Aufschlag/Ton')               # R65: Serienwiderstand vor U11
+    P('D', 'BAT85', ['+5V', 'NBTN_P'], 'Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal', 'Aufschlag/Ton', {1: 'K', 2: 'A'})   # D7
+    P('D', 'BAT85', ['NBTN_P', 'GND'], 'Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal', 'Aufschlag/Ton', {1: 'K', 2: 'A'})   # D8
+    Cc('1µ', 'PAD_L', 'GND', 'Schläger'); Cc('1µ', 'PAD_R', 'GND', 'Schläger')
+    next(p for p in out if p['ref'] == 'U11')['pins'][13] = 'NBTN_P'
     for p in out:
         if p['ref'] in ('U16', 'U17'): p['value'] = '74HCT4051'   # TTL-Eingänge für A/B/C/En
         if p['ref'] == 'U11': p['value'] = '74HCT107'             # treibt CLK der CD4026 und die Spin-Schwellen (R9/R10: 0/5 V)

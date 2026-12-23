@@ -51,7 +51,7 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
 |---|---|
 | `hardware/kicad/` | KiCad-8-Projekt: hierarchischer Schaltplan (11 Blätter), Platine, Footprint-Bibliothek `Tennis.pretty`, Schaltplan als PDF, Stückliste, Netzliste, Lagenbilder |
 | `hardware/case/` | Gehäuse als STL (Konsole, Bedienblende, Kappen, Handregler), `case.py` (manifold3d), Druck- und Montagehinweise in `LIESMICH.txt` |
-| `sim/` | Netzliste als Python (`design_v19.py` aktuell, Stand Platine v21), Gatter-Simulator mit Laufzeiten (`tsim.py`, `tsim_core.c`), WebAssembly-Kern (`wasm_drv.c`, `build_wasm.py`) |
+| `sim/` | Netzliste als Python (`design_v19.py` aktuell, Stand Platine v22), Gatter-Simulator mit Laufzeiten (`tsim.py`, `tsim_core.c`), WebAssembly-Kern (`wasm_drv.c`, `build_wasm.py`) |
 | `web/` | Simulator im Browser: `index.html` öffnen und spielen – jeder Takt wird aus der Netzliste berechnet |
 | `scene/` | Interaktives 70er-Wohnzimmer (three.js): Fernseher mit laufendem Spiel, aufklappbare Konsole, Handregler, Effekt-Jumper |
 | `viewer/` | 3D-Ansicht der Platine mit Gehäuse |
@@ -84,6 +84,7 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
   (681 Vias, keine offenen Netze, keine Abstände unter 0,3 mm), Gehäuse auf 168 × 187 × 48 mm nachgezogen.
 - v21: 74HCT4051 (U16, U17), 74HCT02 (U30), 74HCT107 (U11) und Pull-up R64 an PLAY für sichere CMOS-Pegel; neu geroutet (635 Vias).
   IC-Liste mit zulässigen Ersatztypen: `docs/BESTUECKUNG.md`.
+- v22: ESD-Schutz der Handregler-Leitungen (R65, D7, D8, C57, C58), neu geroutet (730 Vias).
 
 ## Werkzeuge
 

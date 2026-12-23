@@ -192,7 +192,7 @@ VIDC = [p['ref'] for p in parts if p['group'] == 'Video'] + ['J4']
 nets['#VIDEO'] = [(r, '1') for r in VIDC]
 for ic, c in DEC.items():
     if ic not in content.values(): nets['#DEC_' + c] = [(c, '1'), (ic, '8' if byref[ic]['npins'] == 8 else '14')]
-WT = {'#VIDEO': 2.0, 'OSC': 4.0, 'VMIX': 12.0, '#DEC_C52': 8.0, 'T1_n': 6.0, 'T2_n': 6.0, 'T3_n': 6.0, 'TONE_n': 6.0, 'SYNC_n': 3.0}
+WT = {'NBTN_P': 10.0, 'PAD_L': 8.0, 'PAD_R': 8.0, '#VIDEO': 2.0, 'OSC': 4.0, 'VMIX': 12.0, '#DEC_C52': 8.0, 'T1_n': 6.0, 'T2_n': 6.0, 'T3_n': 6.0, 'TONE_n': 6.0, 'SYNC_n': 3.0}
 def hpwl(n):
     xs, ys = zip(*(padxy(*k) for k in nets[n])); return WT.get(n, 1.0) * ((max(xs) - min(xs)) + (max(ys) - min(ys)))
 pnets = collections.defaultdict(set)
