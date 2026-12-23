@@ -82,7 +82,7 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
   eigenen Prüfungen (Abstände ≥ 0,3 mm, Netze vollständig). **Noch nicht real aufgebaut.**
 - v20: Platine 10 mm tiefer (160 × 175 mm), Ton-Sync-Glitch (D4–D6, JP6) bestückt, komplett neu geroutet
   (681 Vias, keine offenen Netze, keine Abstände unter 0,3 mm), Gehäuse auf 168 × 187 × 48 mm nachgezogen.
-- v21: 74HCT4051 (U16, U17), 74HCT02 (U30) und Pull-up R64 an PLAY für sichere CMOS-Pegel; neu geroutet (635 Vias).
+- v21: 74HCT4051 (U16, U17), 74HCT02 (U30), 74HCT107 (U11) und Pull-up R64 an PLAY für sichere CMOS-Pegel; neu geroutet (635 Vias).
   IC-Liste mit zulässigen Ersatztypen: `docs/BESTUECKUNG.md`.
 
 ## Werkzeuge

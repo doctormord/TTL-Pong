@@ -5,7 +5,7 @@ from sheet_takt import BP, FP
 LIB = {'74LS393': c393(), '74LS74': c74(), '74LS107': c107(), '74LS279': c279(), 'LM339': lm339(), 'LM393': lm393()}
 for v in ('74LS30', '74LS260', '74LS51', '74LS20', '74LS10', '74LS00', '74LS02', '74HCT32', '74LS136', '74HCT14', '74LS04'):
     LIB[v] = gate_sym(v)
-LIB['74HCT02'] = LIB['74LS02']                    # v21: U30 als HCT
+LIB['74HCT107'] = LIB['74LS107']; LIB['74HCT02'] = LIB['74LS02']                    # v21: U30 als HCT
 C0, CP0, BJ = cap(), cap(True), barrel(); RV0 = res(); LED270 = rot_sym(led(), 270); PH = conn3r('Conn_Power3', ('GND', '+5V', 'GND'))
 
 def build(number=8, total=8):

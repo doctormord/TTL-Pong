@@ -152,6 +152,7 @@ def board(mod='design_v19'):
     R('4k7', '+5V', 'PLAY', 'Punkte')                        # Pull-up PLAY (74LS279 -> CI der CD4026)
     for p in out:
         if p['ref'] in ('U16', 'U17'): p['value'] = '74HCT4051'   # TTL-Eingänge für A/B/C/En
+        if p['ref'] == 'U11': p['value'] = '74HCT107'             # treibt CLK der CD4026 und die Spin-Schwellen (R9/R10: 0/5 V)
         if p['ref'] == 'U30': p['value'] = '74HCT02'              # treibt DEI der CD4026
     import swaps
     return swaps.apply(out)

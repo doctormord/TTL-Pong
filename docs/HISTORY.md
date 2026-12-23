@@ -66,3 +66,7 @@ Nur anhängen: neue Einträge unten ergänzen, bestehende nicht ändern.
 - CMOS-Eingänge an LS-Ausgängen ohne garantierten High-Pegel gefunden; behoben mit 74HCT4051 (U16, U17), 74HCT02 (U30)
   und Pull-up R64 (4k7) an PLAY. Platine neu geroutet (191 Bauteile, 635 Vias), Umriss und Gehäuse unverändert.
 - Ersatz von LS durch HCT simuliert: 74LS393 und NANDs müssen LS bleiben (Zeilenzähler-Reset). `docs/BESTUECKUNG.md` angelegt.
+- U11 ebenfalls auf HCT (74HCT107): CLK der CD4026 hatte keinen Pull-up, und die Schwellen fürs Anschnibbeln waren mit
+  LS-Pegeln unsymmetrisch (+0,1 V / −0,7 V statt ±0,5 V bei Mittelstellung RV1). Nur Stückliste, Layout unverändert.
+- Verriegelungstest: alle Speicherzustände zufällig gesetzt, je 40 Läufe beim Einschalten und im Spiel. Nach RESET läuft das
+  Spiel immer; ohne RESET bleibt nur das reguläre Spielende (15 Punkte) stehen.

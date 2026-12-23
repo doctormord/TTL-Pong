@@ -7,7 +7,7 @@
 | 74LS260 | U19–U22 | 4 | nein, auch kein 74S260 | Video-Widerstände; S-Eingänge überlasten den Treiber von H2 |
 | 74LS136 | U32 | 1 | nein, kein 74LS86 | Open Collector (SYNC_n, XQ, XV, XB) |
 | 74LS51 | U23, U24 | 2 | nein | HCT kaum erhältlich, nicht geprüft |
-| 74LS107 | U11 | 1 | ja | – |
+| 74HCT107 | U11 | 1 | nur HCT, kein HC oder LS | treibt CLK der CD4026 und die Schwellen fürs Anschnibbeln |
 | 74LS279 | U12 | 1 | nein | HCT kaum erhältlich; PLAY mit Pull-up R64 |
 | 74LS42 | U4 | 1 | nein | entlädt die Rampen-Cs der Schläger über D1/D2, HCT-Strom geringer |
 | CD4026 | U13, U14 | 2 | – | – |

@@ -59,7 +59,7 @@ Qty,References,Value,Footprint
 1,U4,74LS42,Package_DIP:DIP-16_W7.62mm_Socket
 4,U6 U7 U8 U9,74LS161,Package_DIP:DIP-16_W7.62mm_Socket
 2,U10 U15,74LS74,Package_DIP:DIP-14_W7.62mm_Socket
-1,U11,74LS107,Package_DIP:DIP-14_W7.62mm_Socket
+1,U11,74HCT107,Package_DIP:DIP-14_W7.62mm_Socket
 1,U12,74LS279,Package_DIP:DIP-16_W7.62mm_Socket
 2,U13 U14,CD4026,Package_DIP:DIP-16_W7.62mm_Socket
 2,U16 U17,74HCT4051,Package_DIP:DIP-16_W7.62mm_Socket
