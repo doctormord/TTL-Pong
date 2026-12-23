@@ -1,7 +1,7 @@
 # TTL-Pong – das AY-3-8500 „Tennis“ aus diskreter 74LS-Logik
 
 Nachbau des Tennis-Spiels aus dem AY-3-8500 (Telespiel-Chip, späte 1970er) aus Standard-Logik:
-42 ICs, davon 39 für das Spiel (überwiegend 74LS, zwei CD4026, zwei 74HC4051, LM339, LM393) und 3 für die
+42 ICs, davon 39 für das Spiel (überwiegend 74LS, zwei CD4026, zwei 74HCT4051, LM339, LM393) und 3 für die
 Jumper-Effekte (74LS86, 74LS02, NE555). Kein Mikrocontroller, keine programmierbaren Bausteine. Ausgang ist ein normales FBAS-Videosignal (BNC) für einen Schwarzweiß-Monitor
 oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
 
@@ -51,13 +51,13 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
 |---|---|
 | `hardware/kicad/` | KiCad-8-Projekt: hierarchischer Schaltplan (11 Blätter), Platine, Footprint-Bibliothek `Tennis.pretty`, Schaltplan als PDF, Stückliste, Netzliste, Lagenbilder |
 | `hardware/case/` | Gehäuse als STL (Konsole, Bedienblende, Kappen, Handregler), `case.py` (manifold3d), Druck- und Montagehinweise in `LIESMICH.txt` |
-| `sim/` | Netzliste als Python (`design_v19.py` aktuell, Stand Platine v20), Gatter-Simulator mit Laufzeiten (`tsim.py`, `tsim_core.c`), WebAssembly-Kern (`wasm_drv.c`, `build_wasm.py`) |
+| `sim/` | Netzliste als Python (`design_v19.py` aktuell, Stand Platine v21), Gatter-Simulator mit Laufzeiten (`tsim.py`, `tsim_core.c`), WebAssembly-Kern (`wasm_drv.c`, `build_wasm.py`) |
 | `web/` | Simulator im Browser: `index.html` öffnen und spielen – jeder Takt wird aus der Netzliste berechnet |
 | `scene/` | Interaktives 70er-Wohnzimmer (three.js): Fernseher mit laufendem Spiel, aufklappbare Konsole, Handregler, Effekt-Jumper |
 | `viewer/` | 3D-Ansicht der Platine mit Gehäuse |
 | `tools/schematic/` | Generator für den KiCad-Schaltplan (Blätter als Python), Prüfung Schaltplan ↔ Netzliste |
 | `tools/pcb/` | Platzierung, eigener Grid-Router (PathFinder, `router2.c`), 45°-Fasen, KiCad-Export, 3D-Viewer-Generator |
-| `docs/` | `HANDOVER.md` (aktueller Stand, Ablauf, bekannte Punkte), `HISTORY.md` (Verlauf), `CLAUDE.md` (Arbeitsregeln), Bilder |
+| `docs/` | `HANDOVER.md` (aktueller Stand, Ablauf, bekannte Punkte), `HISTORY.md` (Verlauf), `BESTUECKUNG.md` (ICs und Ersatztypen), `CLAUDE.md` (Arbeitsregeln), Bilder |
 
 ## Benutzung
 
@@ -82,6 +82,8 @@ oder Fernseher, dazu Ton (3,5 mm Klinke) und zwei Handregler an DIN-Buchsen.
   eigenen Prüfungen (Abstände ≥ 0,3 mm, Netze vollständig). **Noch nicht real aufgebaut.**
 - v20: Platine 10 mm tiefer (160 × 175 mm), Ton-Sync-Glitch (D4–D6, JP6) bestückt, komplett neu geroutet
   (681 Vias, keine offenen Netze, keine Abstände unter 0,3 mm), Gehäuse auf 168 × 187 × 48 mm nachgezogen.
+- v21: 74HCT4051 (U16, U17), 74HCT02 (U30) und Pull-up R64 an PLAY für sichere CMOS-Pegel; neu geroutet (635 Vias).
+  IC-Liste mit zulässigen Ersatztypen: `docs/BESTUECKUNG.md`.
 
 ## Werkzeuge
 

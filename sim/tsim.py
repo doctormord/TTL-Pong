@@ -5,10 +5,17 @@ nl = importlib.import_module(mod).design()
 TYPES = ['NAND', 'AND', 'NOR', 'OR', 'RMIX', 'RMIXN', 'INV', 'BUF', 'XOR', 'AOI', 'SWMUX', 'DEC154', 'DEC138', 'DEC42', 'MUX4051',
          'C393', 'C161', 'D74', 'D174', 'JK107', 'SR279', 'C4026', 'MONO556', 'SPIN', 'SCHMITT']
 # (typ, max) delays in ns, per output kind
+import os
+HCT = os.environ.get('HCT')          # Mischbestückung: untere Grenze LS, obere Grenze HCT-Maximum (4,5 V, 85 °C)
 DL = {'NAND': (9.5, 15), 'AND': (10, 15), 'NOR': (10, 15), 'OR': (14, 22), 'INV': (9.5, 15), 'BUF': (10, 15),
       'XOR': (25, 50), 'AOI': (12, 20), 'SWMUX': (9, 14), 'DEC154': (23, 36), 'DEC138': (22, 41), 'DEC42': (17, 30), 'MUX4051': (40, 100),
       'RMIX': (0.1, 0.1), 'RMIXN': (0.1, 0.1), 'SCHMITT': (15, 30), 'C393': (12, 20), 'C161': (14, 24), 'D74': (19, 32), 'D174': (21, 30),
       'JK107': (17, 25), 'SR279': (12, 22), 'C4026': (400, 900), 'MONO556': (200, 500), 'SPIN': (25, 50)}
+HMAX = {'C393': 20, 'NAND': 30, 'NOR': 24, 'OR': 30, 'XOR': 50, 'SWMUX': 34, 'DEC138': 44, 'DEC42': 44, 'MUX4051': 100, 'C161': 54, 'D74': 44, 'D174': 44, 'JK107': 45}
+HSET = set(HMAX) if HCT in ('1', 'all') else set((HCT or '').split(','))   # HCT=all oder Liste der Typen, z. B. HCT=NOR,D74
+if HCT:
+    for k, v in HMAX.items():
+        if k in HSET: DL[k] = (DL[k][0], max(v, DL[k][1]))
 def base(t):
     if t == 'D175': return 'D174'
     if t == 'DEC138B': return 'DEC138'
@@ -42,7 +49,9 @@ for typ, ref, unit, pins, params in nl.insts:
     else: raise SystemExit('type ' + typ)
     d = DL[b]
     dl = [d] * len(outs)
-    if b == 'C161': dl[-1] = (23, 35)
+    if b == 'C161': dl[-1] = (23, 60 if 'C161' in HSET else 35)
+    if b == 'C393' and 'C393' in HSET: dl = [(12, 46)] + [(12, 20)] * 3
+    if HCT and typ == 'NOR5': dl = [(10, 15)]                     # 74LS260 bleibt LS
     rows.append((TYPES.index(b), [N(x) for x in ins], [N(x) for x in outs], par, dl, f'{ref}{unit or ""}:{typ}'))
 segs = {'a': [0,2,3,5,6,7,8,9], 'b': [0,1,2,3,4,7,8,9], 'c': [0,1,3,4,5,6,7,8,9], 'd': [0,2,3,5,6,8,9], 'e': [0,2,6,8], 'f': [0,4,5,6,8,9], 'g': [2,3,4,5,6,8,9]}
 names = sorted(nets, key=lambda k: nets[k])

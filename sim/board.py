@@ -144,10 +144,15 @@ def board(mod='design_v19'):
     R('4k7', 'NEGB', 'QB', 'Effekte'); R('10k', 'QB', 'GND', 'Effekte'); R('2k2', 'PICn', '+5V', 'Effekte'); R('1k2', 'NEGR', 'VMIX', 'Effekte')
     P('Q', 'BC547', ['PICn', 'QB', 'GND'], 'Package_TO_SOT_THT:TO-92_Inline', 'Effekte', {1: 'C', 2: 'B', 3: 'E'})
     # v19: Ton als Auslöser (Sync-Glitch) - noch nicht auf der Platine: passt ohne Neu-Layout nicht mehr hinein
-    if __import__('os').environ.get('TONE_GLITCH'):
+    if __import__('os').environ.get('TONE_GLITCH', '1') != '0':   # ab v20 bestückt
      for t in ('T1_n', 'T2_n', 'T3_n'):
         P('D', 'BAT85', [t, 'TONE_n'], 'Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal', 'Effekte', {1: 'K', 2: 'A'})
      P('JP', 'Sync-Glitch', ['SYNC_n', 'TONE_n'], hdr + '1x02_P2.54mm_Vertical', 'Effekte')   # JP6
+    # v21: CMOS-Eingänge an LS-Ausgängen sauber auf High-Pegel bringen
+    R('4k7', '+5V', 'PLAY', 'Punkte')                        # Pull-up PLAY (74LS279 -> CI der CD4026)
+    for p in out:
+        if p['ref'] in ('U16', 'U17'): p['value'] = '74HCT4051'   # TTL-Eingänge für A/B/C/En
+        if p['ref'] == 'U30': p['value'] = '74HCT02'              # treibt DEI der CD4026
     import swaps
     return swaps.apply(out)
 

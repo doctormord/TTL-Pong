@@ -92,7 +92,7 @@ DESC = {'Clock & Timebase': '2 MHz oscillator, line/frame counters\n2x 74LS138 a
         'Paddles & Spin': 'External paddle pots via DIN-5 (J2, J3)\nramp comparators (LM393), paddle counters\nspin window comparators (LM339)\nOut: PL, PR, PL1/2, PR1/2, XQ',
         'Hit, Walls & Direction': 'Hit and wall detection, hit zone -> angle\nDOWN/STEEP flip-flops, RIGHT JK flip-flop\nOut: HIT_n, WT_n, WB_n, DOWN, STEEP,\nRIGHT (and inverted)',
         'Serve & Score Counters': '2x CD4026 counter/decoder, tens flip-flops\nserve and game-over logic, reset\nOut: PLAY, MISSR_n, segments La..Rg,\nTL_n, TR_n',
-        'Score Digits': '2x 74HC4051 segment multiplexers\nbar window, tens column\nOut: DIGB, DIGV, TENVL, TENVR',
+        'Score Digits': '2x 74HCT4051 segment multiplexers\nbar window, tens column\nOut: DIGB, DIGV, TENVL, TENVR',
         'Video & Sound Output': 'Resistor video mix, emitter follower\nBNC video; sound flags (74LS279)\nand tone gates, 3.5 mm audio jack',
         'Power': 'DC jack or 3-pin header, 5 V\nbulk capacitor, power units of the\nmulti-unit ICs, 42x 100n decoupling',
         'Registers': '74LS174 at the rising OSC edge\nglitch-free hit/wall/miss signals\nregistered line-312 reset\nOut: PLr, PRr, HBr, WT_n, WB_n, VRST',
@@ -145,7 +145,7 @@ for t, x, y, size, bold, colr in root.texts:
     t2 = t.replace('"', "'").replace('\n', '\\n')
     items.append(f'(text "{t2}" (exclude_from_sim no) (at {f(x)} {f(y)} 0) (effects (font (size {size} {size}){" (bold yes)" if bold else ""}) (justify left bottom)) (uuid "{U()}"))')
 rootsch = ('(kicad_sch (version 20231120) (generator "eeschema") (generator_version "8.0") (uuid "' + ROOT + '") (paper "A3")\n'
-           '(title_block (title "TTL Tennis (discrete AY-3-8500) v20") (date "2026-12-20") (rev "v20") (company "Overview"))\n'
+           '(title_block (title "TTL Tennis (discrete AY-3-8500) v21") (date "2026-12-23") (rev "v21") (company "Overview"))\n'
            '(lib_symbols)\n' + '\n'.join(items) + '\n(sheet_instances (path "/" (page "1")))\n)\n')
 open(OUT + 'tennis.kicad_sch', 'w').write(rootsch)
 json.dump({"meta": {"filename": "tennis.kicad_pro", "version": 1}, "schematic": {"drawing": {"default_line_thickness": 6.0}},

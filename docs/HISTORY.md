@@ -60,3 +60,9 @@ Nur anhängen: neue Einträge unten ergänzen, bestehende nicht ändern.
 - Beschriftungen in Schaltplan, Simulator, Szene, 3D-Ansicht und README überarbeitet (sachlich, Zahlen korrigiert:
   42 ICs, 42× 100n, DIN-5 statt 3-polig, JP5 für Negativ).
 - `docs/HANDOVER.md`, `docs/HISTORY.md`, `docs/CLAUDE.md` angelegt.
+
+## 2026-12-23 – v21
+
+- CMOS-Eingänge an LS-Ausgängen ohne garantierten High-Pegel gefunden; behoben mit 74HCT4051 (U16, U17), 74HCT02 (U30)
+  und Pull-up R64 (4k7) an PLAY. Platine neu geroutet (191 Bauteile, 635 Vias), Umriss und Gehäuse unverändert.
+- Ersatz von LS durch HCT simuliert: 74LS393 und NANDs müssen LS bleiben (Zeilenzähler-Reset). `docs/BESTUECKUNG.md` angelegt.

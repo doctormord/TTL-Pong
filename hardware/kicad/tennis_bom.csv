@@ -35,7 +35,7 @@ Qty,References,Value,Footprint
 1,R36,470,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 1,R37,150,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 1,R38,75,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
-3,R43 R48 R52,4k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+4,R43 R48 R52 R64,4k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 2,R45 R49,150k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 2,R46 R50,180k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 2,R47 R51,68k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
@@ -62,14 +62,14 @@ Qty,References,Value,Footprint
 1,U11,74LS107,Package_DIP:DIP-14_W7.62mm_Socket
 1,U12,74LS279,Package_DIP:DIP-16_W7.62mm_Socket
 2,U13 U14,CD4026,Package_DIP:DIP-16_W7.62mm_Socket
-2,U16 U17,74HC4051,Package_DIP:DIP-16_W7.62mm_Socket
+2,U16 U17,74HCT4051,Package_DIP:DIP-16_W7.62mm_Socket
 1,U18,74LS30,Package_DIP:DIP-14_W7.62mm_Socket
 4,U19 U20 U21 U22,74LS260,Package_DIP:DIP-14_W7.62mm_Socket
 2,U23 U24,74LS51,Package_DIP:DIP-14_W7.62mm_Socket
 2,U25 U26,74LS20,Package_DIP:DIP-14_W7.62mm_Socket
 1,U27,74LS10,Package_DIP:DIP-14_W7.62mm_Socket
 2,U28 U29,74LS00,Package_DIP:DIP-14_W7.62mm_Socket
-2,U30 U41,74LS02,Package_DIP:DIP-14_W7.62mm_Socket
+1,U30,74HCT02,Package_DIP:DIP-14_W7.62mm_Socket
 1,U31,74HCT32,Package_DIP:DIP-14_W7.62mm_Socket
 1,U32,74LS136,Package_DIP:DIP-14_W7.62mm_Socket
 1,U33,74HCT14,Package_DIP:DIP-14_W7.62mm_Socket
@@ -79,5 +79,6 @@ Qty,References,Value,Footprint
 1,U37,LM393,Package_DIP:DIP-8_W7.62mm_Socket
 1,U38,74LS174,Package_DIP:DIP-16_W7.62mm_Socket
 1,U40,74LS86,Package_DIP:DIP-14_W7.62mm_Socket
+1,U41,74LS02,Package_DIP:DIP-14_W7.62mm_Socket
 1,U42,NE555,Package_DIP:DIP-8_W7.62mm_Socket
 1,X1,2.000 MHz,Oscillator:Oscillator_DIP-14

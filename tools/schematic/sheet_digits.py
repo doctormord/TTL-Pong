@@ -9,7 +9,7 @@ def build(number=6, total=8):
     sh = Sheet('Score Digits', number=number, total=total)
     P = sh.P; W = sh.W; pl = sh.place
     for r, y in (('U16', 76.2), ('U17', 165.1)):
-        pl(S4051, r, 'A', 101.6, y, '74HC4051', FP(r), refpos=(-6.5, -14.0), valpos=(8.5, 26.2))
+        pl(S4051, r, 'A', 101.6, y, '74HCT4051', FP(r), refpos=(-6.5, -14.0), valpos=(8.5, 26.2))
         sh.power('+5V', *P(r, 'A', 16), 'U'); sh.power('GND', *P(r, 'A', 8), 'D'); sh.power('GND', *P(r, 'A', 7), 'D')
     BX = 60.96
     sh.B((BX, 45.72), (BX, 172.72)); sh.B((BX, 45.72), (68.58, 45.72))
